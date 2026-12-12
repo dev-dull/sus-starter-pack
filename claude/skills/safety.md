@@ -79,7 +79,9 @@ user to confirm, or flag it for the auditor.
 ## Rule 3: Credential Handling
 
 **Never write credentials, secrets, API keys, or tokens to files.** All secrets
-are injected as environment variables at runtime.
+are injected as environment variables at runtime. The person who runs SUS adds
+them on the platform's **Credentials** page and chooses which apps may use each
+one. `SUS_CREDENTIAL_KEYS` lists the names available to the current app.
 
 ### Correct
 
@@ -122,9 +124,13 @@ If the user provides a secret and asks you to put it in the code:
 
 > *"I cannot write secrets directly into source code — they would be visible to
 > anyone with access to the repository. Instead, the secret should be set as an
-> environment variable. I will write the code to read from `os.environ[\"KEY_NAME\"]`
-> and you can configure the actual value through the platform's secret
-> management."*
+> environment variable. I will write the code to read from `os.environ[\"KEY_NAME\"]`.
+> Ask whoever runs SUS to add the value on the Credentials page and allow this
+> app to use it."*
+
+If the name the app needs is not in `SUS_CREDENTIAL_KEYS`, the credential has
+not been added or this app has not been allowed to use it yet. Say so plainly,
+and do not ask the user to paste the secret into the chat.
 
 ---
 
